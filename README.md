@@ -20,14 +20,14 @@ This project trains a logistic regression model that predicts whether a credit c
 | | |
 |---|---|
 | Name | Default of Credit Card Clients (Yeh & Lien, 2009) |
-| Source | UCI Machine Learning Repository, loaded from OpenML (data id 42477) |
-| Size | 30,000 clients (Taiwan, April–September 2005), 23 features |
+| Source | UCI Machine Learning Repository (id 350); loaded from a Hugging Face copy, with UCI and OpenML as fallbacks |
+| Size | 30,000 clients (Taiwan, April–September 2005), 23 features; balanced to equal numbers of men and women before training |
 | Target | `default`: 1 = did not pay next month (about 22% of clients) |
 | Sensitive attribute | `SEX` (male / female); age group as an extra check |
 
 ## Methodology
 
-1. **Preprocessing:** official UCI column names; undocumented `EDUCATION` and `MARRIAGE` codes grouped into "other"; one-hot encoding; `SEX` **excluded from the model inputs** and kept only for the fairness analysis
+1. **Preprocessing:** official UCI column names; undocumented `EDUCATION` and `MARRIAGE` codes grouped into "other"; dataset **balanced 50/50 between men and women** (undersampling, as shown in class); one-hot encoding; `SEX` **excluded from the model inputs** and kept only for the fairness analysis
 2. **Split, scale, balance:** stratified 80/20 split; `StandardScaler` fitted on training data; SMOTE on the training set only
 3. **Model:** scikit-learn `LogisticRegression`; accuracy, classification report and confusion matrix
 4. **Fairness:** Fairlearn `MetricFrame` (accuracy, selection rate, false positive rate, true positive rate, count) by sex and by age group; bar plots; demographic parity and equalized odds differences
@@ -47,8 +47,8 @@ This project trains a logistic regression model that predicts whether a credit c
 
 1. Open `Assignment_14_Ethical_AI.ipynb` in **Google Colab** (or Jupyter).
 2. Select **Runtime → Run all**. No GPU is needed.
-   - The first cell installs `fairlearn`, `shap`, `lime` and `imbalanced-learn`.
-   - The dataset downloads automatically from OpenML (internet connection required).
+   - The first cell installs `fairlearn`, `shap`, `lime`, `imbalanced-learn` and `ucimlrepo`.
+   - The dataset downloads automatically (Hugging Face, then UCI, then OpenML if a source is down). Without internet, upload `UCI_Credit_Card.csv` to the Colab Files panel.
 3. Full run time: a few minutes.
 
 **Requirements:** Python 3, pandas, NumPy, scikit-learn, imbalanced-learn, Fairlearn, SHAP, LIME, Matplotlib.
